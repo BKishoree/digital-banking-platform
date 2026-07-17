@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: banking-config
+  namespace: banking
+data:
+  SPRING_PROFILES_ACTIVE: "kubernetes"
+  EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: "http://service-discovery:8761/eureka/"
+  SPRING_KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  AXON_SERVER_URL: "http://axon-server:8124"
+  SPRING_DATASOURCE_URL: "jdbc:postgresql://postgres-query:5432/banking_query"
+  SPRING_DATASOURCE_USERNAME: "admin"
+  SPRING_REDIS_HOST: "redis"
+  SPRING_ZIPKIN_BASE_URL: "http://zipkin:9411"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: monitoring-config
+  namespace: banking
+data:
+  MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: "health,info,metrics,prometheus"
+  MANAGEMENT_METRICS_EXPORT_PROMETHEUS_ENABLED: "true"
+  MANAGEMENT_TRACING_SAMPLING_PROBABILITY: "1.0"
