@@ -1,0 +1,77 @@
+scalar BigDecimal
+scalar DateTime
+
+type Account {
+    id: ID!
+    accountNumber: String!
+    ownerId: String!
+    balance: BigDecimal!
+    currency: String!
+    status: AccountStatus!
+    createdAt: DateTime
+    updatedAt: DateTime
+    transactions: [Transaction!]!
+}
+
+enum AccountStatus {
+    ACTIVE
+    INACTIVE
+    FROZEN
+    CLOSED
+}
+
+type Transaction {
+    id: ID!
+    accountId: ID!
+    transactionType: TransactionType!
+    amount: BigDecimal!
+    currency: String!
+    description: String
+    status: TransactionStatus!
+    createdAt: DateTime
+}
+
+enum TransactionType {
+    DEPOSIT
+    WITHDRAWAL
+    TRANSFER
+}
+
+enum TransactionStatus {
+    PENDING
+    COMPLETED
+    FAILED
+    CANCELLED
+}
+
+type Query {
+    getAccount(id: ID!): Account
+    getAccountsByOwner(ownerId: String!): [Account!]!
+}
+
+type Mutation {
+    createAccount(
+        accountNumber: String!
+        ownerId: String!
+        initialBalance: BigDecimal!
+    ): Account!
+
+    deposit(
+        accountId: ID!
+        amount: BigDecimal!
+        description: String
+    ): Account!
+
+    withdraw(
+        accountId: ID!
+        amount: BigDecimal!
+    ): Account!
+
+    freezeAccount(accountId: ID!): Account
+    closeAccount(accountId: ID!): Account
+}
+
+type Subscription {
+    balanceUpdates(accountId: ID!): Account!
+    transactionNotifications(ownerId: String!): Transaction!
+}
